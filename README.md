@@ -7,38 +7,18 @@ Sends logging events to [Better Stack][better_stack]. This appender integrates
 [logtail_js]: https://github.com/logtail/logtail-js
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {
-    "actorBkg": "#eef2f8", "actorBorder": "#b4c2da", "actorTextColor": "#2f3b52",
-    "actorLineColor": "#9aa3b5", "signalColor": "#7d869a", "signalTextColor": "#2f3b52",
-    "noteBkgColor": "#fdf3d7", "noteBorderColor": "#e8d49a", "noteTextColor": "#2f3b52"
-}}}%%
+%%{init: {"sequence": {"mirrorActors": false, "messageMargin": 28, "height": 40}}}%%
 sequenceDiagram
     participant App as app
-    participant L as log4js
-    participant A as log4js-appender-betterstack
+    participant L as log4js + appender
     participant B as Better Stack
 
-    rect rgb(232, 245, 233)
-        App->>L: log4js.configure()
-        L->>A: configure()
-        Note over A: new Logtail()
-    end
-
-    rect rgb(252, 232, 236)
-        App->>L: log.info()
-        L->>A: logging event
-        Note over A: queue the log
-        A-)B: batch of logs, every second
-    end
-
-    rect rgb(237, 231, 246)
-        App->>L: log4js.shutdown(cb)
-        L->>A: shutdown(done)
-        A->>B: queued logs
-        B-->>A: accepted or timeout
-        A-->>L: done()
-        L-->>App: cb()
-    end
+    App->>L: log.info()
+    L-)B: batch of logs, every second
+    App->>L: log4js.shutdown(cb)
+    L->>B: queued logs
+    B-->>L: accepted or timeout
+    L-->>App: cb()
 ```
 
 ## Installation
