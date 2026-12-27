@@ -49,9 +49,11 @@ declare module "log4js" {
 }
 
 /**
- * Enough for all retries of the client during an outage (3 retries, 1 second apart).
+ * Leaves time for all attempts of the client during an outage, 4 requests with
+ * 1 second between them take 5.5 seconds from Europe to a US region. Stays below
+ * the 10 seconds after which Docker kills a stopping container.
  */
-const DEFAULT_SHUTDOWN_TIMEOUT = 5_000;
+const DEFAULT_SHUTDOWN_TIMEOUT = 8_000;
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
 	if (typeof value !== "object" || value === null) {

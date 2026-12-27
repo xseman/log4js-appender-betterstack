@@ -106,8 +106,8 @@ const log = log4js.getLogger();
 ### Shutdown
 
 Logs are sent in batches, so call `log4js.shutdown` before the process exits, it
-sends the queued ones. The callback runs once they are sent, at the latest after
-[`shutdownTimeout`](#shutdowntimeout), then with an error.
+sends the queued ones. The callback runs once the queue is empty, at the latest
+after [`shutdownTimeout`](#shutdowntimeout), then with an error.
 
 ```ts
 process.on("SIGTERM", () => {
@@ -195,8 +195,9 @@ same way.
 
 _Optional_\
 Type: `number`\
-Default: `5000`
+Default: `8000`
 
 Maximum time in milliseconds `log4js.shutdown` waits for queued logs to be sent
 to Better Stack. The client retries a failed batch 3 times, `batchInterval`
-apart, so raise it together with `batchInterval`.
+apart. The default leaves time for all of them, so raise it together with
+`batchInterval`.
