@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/xseman/log4js-appender-betterstack/compare/v0.1.0...v0.1.1) (2026-12-27)
+
+
+### Documentation
+
+* shorten README and move details to docs ([7097549](https://github.com/xseman/log4js-appender-betterstack/commit/709754971d17b3e68a120bea2d04ae4820edbf5a))
+
 ## 0.1.0 (2026-12-27)
 
 
