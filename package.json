@@ -1,6 +1,6 @@
 {
 	"name": "log4js-appender-betterstack",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Better Stack Appender for log4js-node",
 	"keywords": [
 		"logging",
