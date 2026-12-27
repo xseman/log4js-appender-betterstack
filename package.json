@@ -1,0 +1,62 @@
+{
+	"name": "log4js-appender-betterstack",
+	"version": "0.0.0",
+	"description": "Better Stack Appender for log4js-node",
+	"keywords": [
+		"logging",
+		"log",
+		"log4js",
+		"log4js-node",
+		"node",
+		"better stack",
+		"betterstack",
+		"logtail",
+		"appender"
+	],
+	"homepage": "https://github.com/xseman/log4js-appender-betterstack#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/xseman/log4js-appender-betterstack.git"
+	},
+	"funding": "https://github.com/sponsors/xseman",
+	"license": "Apache-2.0",
+	"author": "Filip Seman <filip.seman@pm.me>",
+	"exports": {
+		"./package.json": "./package.json",
+		".": {
+			"types": "./lib/index.d.ts",
+			"import": "./lib/index.js",
+			"require": "./lib/index.js"
+		}
+	},
+	"types": "./lib/index.d.ts",
+	"files": [
+		"lib/**/*.js",
+		"lib/**/*.d.ts",
+		"!lib/**/*_test*"
+	],
+	"scripts": {
+		"prebuild": "node -e \"fs.rmSync('lib',{recursive:true,force:true})\"",
+		"build": "tsc --build",
+		"fmt": "dprint fmt",
+		"fmt:check": "dprint check",
+		"typecheck": "bun check",
+		"typecheck:test": "bun check -p tsconfig.test.json",
+		"test": "bun test ./src --coverage-reporter=text --coverage-reporter=lcov",
+		"test:watch": "bun test ./src --watch --coverage"
+	},
+	"dependencies": {
+		"@logtail/node": "^0.6.1"
+	},
+	"devDependencies": {
+		"@msgpack/msgpack": "^2.5.1",
+		"@types/bun": "^1.5.0",
+		"@types/node": "^26.6.5",
+		"dprint": "~0.64.1",
+		"log4js": "^6.9.1",
+		"typescript": "~7.1.2"
+	},
+	"peerDependencies": {
+		"log4js": ">=6"
+	}
+}
